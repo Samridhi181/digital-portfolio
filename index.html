@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samridhi Sinha — Digital Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d4a35;
+    --green-dark: #1e3326;
+    --cream: #f0ede4;
+    --cream-light: #f7f5ef;
+    --text-dark: #2d3a2e;
+    --text-muted: #5a6b5c;
+    --accent: #c8b88a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(240,237,228,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(45,74,53,0.12);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--green); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--green); overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 8rem 4rem 4rem 5rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(240,237,228,0.55); margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem); font-weight: 300; line-height: 1.05; color: var(--cream);
+  }
+  .hero-name em { font-style: italic; font-weight: 300; }
+  .hero-tagline {
+    margin-top: 1.5rem;
+    font-size: 0.85rem; letter-spacing: 0.08em; color: rgba(240,237,228,0.65); text-transform: uppercase;
+  }
+  .hero-cta { margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 0.8rem 2rem;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid; cursor: pointer; transition: all 0.3s;
+  }
+  .btn-light { background: var(--cream); color: var(--green); border-color: var(--cream); }
+  .btn-light:hover { background: transparent; color: var(--cream); }
+  .btn-outline { background: transparent; color: var(--cream); border-color: rgba(240,237,228,0.4); }
+  .btn-outline:hover { background: var(--cream); color: var(--green); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--cream); display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-wrap {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--cream) 0%, #e8e4d8 100%);
+  }
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block;
+  }
+  .hero-placeholder {
+    width: 320px; height: 380px; background: var(--green); border-radius: 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .hero-placeholder svg { opacity: 0.35; }
+  .hero-placeholder span {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,237,228,0.5);
+  }
+
+  /* SECTIONS COMMON */
+  section { position: relative; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--text-dark);
+  }
+  .section-subtitle {
+    font-size: 0.85rem; color: var(--text-muted); margin-top: 0.8rem; line-height: 1.7; max-width: 480px;
+  }
+  .divider { width: 40px; height: 1px; background: var(--green); margin: 2rem 0; }
+
+  /* ABOUT */
+  #about { background: var(--cream-light); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { font-size: 0.95rem; line-height: 1.85; color: var(--text-muted); margin-bottom: 1.2rem; }
+
+  /* EDUCATION */
+  #education { background: var(--cream); }
+  .edu-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+  .timeline { background: var(--green); padding: 3rem; border-radius: 2px; }
+  .timeline-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; position: relative; margin-bottom: 3.5rem;
+  }
+  .timeline-row:last-child { margin-bottom: 0; }
+  .timeline-line {
+    position: absolute; top: 0.6rem; left: 0; right: 0; height: 1px;
+    border-top: 1px dashed rgba(240,237,228,0.3);
+  }
+  .timeline-dot {
+    position: absolute; top: -0.3rem; width: 12px; height: 12px;
+    background: var(--cream-light); border-radius: 50%;
+  }
+  .timeline-item { padding-top: 1.8rem; }
+  .timeline-date { font-size: 0.8rem; color: rgba(240,237,228,0.65); letter-spacing: 0.06em; margin-bottom: 0.8rem; }
+  .timeline-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; color: var(--cream); line-height: 1.4; margin-bottom: 0.3rem;
+  }
+  .timeline-sub { font-size: 0.8rem; color: rgba(240,237,228,0.6); line-height: 1.5; }
+
+  /* 3-col timeline for 3 entries */
+  .timeline-row-3 {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem; position: relative; margin-bottom: 0;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--green); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .exp-card {
+    border: 1px solid rgba(240,237,228,0.15); padding: 2rem; transition: border-color 0.3s;
+  }
+  .exp-card:hover { border-color: rgba(240,237,228,0.4); }
+  .exp-date { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 500; color: var(--cream); margin-bottom: 0.3rem;
+  }
+  .exp-company { font-size: 0.8rem; color: rgba(240,237,228,0.55); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.82rem; color: rgba(240,237,228,0.55); line-height: 1.75;
+    padding-left: 1rem; position: relative; margin-bottom: 0.4rem;
+  }
+  .exp-bullets li::before {
+    content: '—'; position: absolute; left: 0; color: var(--accent);
+  }
+
+  /* SKILLS */
+  #skills { background: var(--cream-light); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+  .skills-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--green); margin-bottom: 1.5rem;
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 0.85rem; color: var(--text-muted);
+    padding: 0.6rem 0; border-bottom: 1px solid rgba(45,74,53,0.08);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-list li::before {
+    content: ''; display: block; width: 4px; height: 4px;
+    background: var(--green); border-radius: 50%; flex-shrink: 0;
+  }
+  .soft-tag {
+    display: inline-block; padding: 0.4rem 1rem;
+    border: 1px solid rgba(45,74,53,0.25); margin: 0.3rem 0.3rem 0.3rem 0;
+    font-size: 0.78rem; color: var(--text-muted); transition: all 0.3s;
+  }
+  .soft-tag:hover { background: var(--green); color: var(--cream); border-color: var(--green); }
+
+  /* PROJECTS */
+  #projects { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .project-card {
+    background: var(--cream-light); border: 1px solid rgba(45,74,53,0.08);
+    padding: 2rem; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0;
+    background: var(--green); transition: height 0.4s;
+  }
+  .project-card:hover::before { height: 100%; }
+  .project-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(45,74,53,0.1); }
+  .project-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: rgba(45,74,53,0.1); line-height: 1; margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.5rem;
+  }
+  .project-tag {
+    display: inline-block; font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--green);
+    border: 1px solid rgba(45,74,53,0.25); padding: 0.2rem 0.6rem; margin-bottom: 0.8rem;
+  }
+  .project-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* LANGUAGES */
+  #languages { background: var(--green); }
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .lang-card {
+    border: 1px solid rgba(240,237,228,0.15); padding: 2.5rem 2rem; text-align: center; transition: background 0.3s;
+  }
+  .lang-card:hover { background: rgba(240,237,228,0.05); }
+  .lang-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .lang-level { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
+
+  /* REFERENCE */
+  #reference { background: var(--cream-light); }
+  .ref-card {
+    border: 1px solid rgba(45,74,53,0.12); padding: 2.5rem; max-width: 480px;
+    margin-top: 2rem;
+  }
+  .ref-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 500; color: var(--green); margin-bottom: 0.3rem;
+  }
+  .ref-role { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
+  .ref-email { font-size: 0.82rem; color: var(--text-muted); }
+  .ref-email a { color: var(--green); text-decoration: none; }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+  .contact-wrap { text-align: center; max-width: 600px; margin: 0 auto; }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.1;
+    color: var(--text-dark); margin-bottom: 3rem;
+  }
+  .contact-tagline em { font-style: italic; color: var(--green); }
+  .contact-details { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 3rem; }
+  .contact-item { font-size: 0.9rem; color: var(--text-muted); }
+  .contact-item a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+  .contact-item a:hover { color: var(--green); }
+  .contact-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); display: block; margin-bottom: 0.2rem; }
+  .btn-green {
+    background: var(--green); color: var(--cream); border: 1px solid var(--green);
+    padding: 1rem 2.5rem; font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; display: inline-block; transition: all 0.3s; cursor: pointer;
+  }
+  .btn-green:hover { background: transparent; color: var(--green); }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-dark); padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(240,237,228,0.6); }
+  .footer-note { font-size: 0.7rem; color: rgba(240,237,228,0.3); letter-spacing: 0.08em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.8s ease both; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.25s; }
+  .hero-tagline { animation-delay: 0.4s; }
+  .hero-cta { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about-grid, .edu-layout, .skills-grid,
+    .projects-grid, .exp-grid, .lang-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .timeline-row, .timeline-row-3 { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .section-inner { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Samridhi Sinha</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#languages">Languages</a></li>
+    <li><a href="#reference">Reference</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Digital Portfolio — 2025</p>
+    <h1 class="hero-name">Samridhi<br><em>Sinha</em></h1>
+    <p class="hero-tagline">B.Tech ECE · Pandit Deendayal Energy University</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn btn-light">Explore Portfolio</a>
+      <a href="RESUME samridhi.pdf" class="btn btn-outline">Download CV</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="pfp.jpeg" alt="Samridhi Sinha">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">01 — About Me</p>
+        <h2 class="section-title">Engineering Curiosity &amp; Code</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="about-text">
+        <p>I am a third-year B.Tech student in Electronics and Communication Engineering with a strong interest in coding, embedded systems, and communication technologies.</p>
+        <p>I have a solid foundation in core ECE subjects and hands-on exposure to programming and microcontroller-based projects. My recent internship at ONGC gave me practical experience in industrial networking, SCADA systems, and automation logic.</p>
+        <p>I am seeking an internship opportunity to apply my technical skills and theoretical knowledge to solve real-world problems — bridging hardware understanding with software fluency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="edu-layout">
+      <div>
+        <p class="section-label">02 — Education</p>
+        <h2 class="section-title">Education Background</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">Formal academic journey building a strong foundation in engineering and technology.</p>
+      </div>
+      <div>
+        <div class="timeline">
+          <div style="font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(240,237,228,0.4);margin-bottom:2.5rem;">Academic Timeline</div>
+          <div class="timeline-row-3">
+            <div class="timeline-line"></div>
+            <div class="timeline-dot" style="left:0"></div>
+            <div class="timeline-dot" style="left:calc(33% - 6px)"></div>
+            <div class="timeline-dot" style="left:calc(66% - 6px)"></div>
+            <div class="timeline-item">
+              <div class="timeline-date">2021</div>
+              <div class="timeline-name">Vishwajyoti International Public School</div>
+              <div class="timeline-sub">Class 10<br>Percentage: 95.8%</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2023</div>
+              <div class="timeline-name">Delhi Public School Bopal</div>
+              <div class="timeline-sub">Class 12<br>Percentage: 89.4%</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2023 – 2027</div>
+              <div class="timeline-name">Pandit Deendayal Energy University</div>
+              <div class="timeline-sub">B.Tech — Electronics &amp; Communication Engineering<br>CGPA: 9.49 / 10.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label" style="color:rgba(240,237,228,0.45)">03 — Experience</p>
+    <h2 class="section-title" style="color:var(--cream)">Work Experience</h2>
+    <div class="divider" style="background:rgba(240,237,228,0.25)"></div>
+    <p class="section-subtitle" style="color:rgba(240,237,228,0.55)">Hands-on exposure to industrial systems and real-world engineering challenges.</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-date">May 2025 – June 2025</div>
+        <div class="exp-role">Summer Intern</div>
+        <div class="exp-company">Ahmedabad Asset INFOCOM, ONGC</div>
+        <ul class="exp-bullets">
+          <li>Gained hands-on experience in networking, industrial communication protocols, SCADA systems, RTUs and PLCs.</li>
+          <li>Worked with Freelance Engineering Software to develop automation logic.</li>
+          <li>Configured VLANs and IP addressing in industrial network environments.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">04 — Skills</p>
+    <h2 class="section-title">Technical &amp; Soft Skills</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div>
+        <div class="skills-col-title">Technical Skills</div>
+        <ul class="skill-list">
+          <li>Programmable Logic Controller (PLC)</li>
+          <li>SCADA Systems</li>
+          <li>VLAN Configuration</li>
+          <li>Embedded Systems</li>
+          <li>Microcontroller Programming</li>
+          <li>Analog &amp; Digital Communication</li>
+        </ul>
+      </div>
+      <div>
+        <div class="skills-col-title">Programming</div>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>C (Programmable Language)</li>
+          <li>Industrial Automation Logic</li>
+          <li>IP Addressing &amp; Networking</li>
+        </ul>
+      </div>
+      <div>
+        <div class="skills-col-title">Soft Skills</div>
+        <div style="margin-top:0.5rem">
+          <span class="soft-tag">Problem-Solving</span>
+          <span class="soft-tag">Quick Learner</span>
+          <span class="soft-tag">Analytical Thinking</span>
+          <span class="soft-tag">Team Collaboration</span>
+          <span class="soft-tag">Attention to Detail</span>
+          <span class="soft-tag">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">05 — Projects</p>
+    <h2 class="section-title">Selected Projects</h2>
+    <div class="divider"></div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <span class="project-tag">SCADA / PLC</span>
+        <div class="project-title">Industrial Automation Logic</div>
+        <div class="project-desc">Developed automation logic using Freelance Engineering Software during internship at ONGC, simulating real-world industrial control scenarios.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <span class="project-tag">Networking</span>
+        <div class="project-title">VLAN &amp; IP Configuration</div>
+        <div class="project-desc">Configured VLANs and IP addressing schemes in industrial network environments at ONGC, ensuring reliable communication between field devices.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <span class="project-tag">Embedded Systems</span>
+        <div class="project-title">Microcontroller-Based Project</div>
+        <div class="project-desc">Academic project leveraging microcontroller programming with C to interface sensors and actuators, integrating core ECE concepts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-inner">
+    <p class="section-label" style="color:rgba(240,237,228,0.45)">06 — Languages</p>
+    <h2 class="section-title" style="color:var(--cream)">Languages</h2>
+    <div class="divider" style="background:rgba(240,237,228,0.25)"></div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Fluent</div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Hindi</div>
+        <div class="lang-level">Fluent</div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Gujarati</div>
+        <div class="lang-level">Conversational</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section id="reference">
+  <div class="section-inner">
+    <p class="section-label">07 — Reference</p>
+    <h2 class="section-title">Reference</h2>
+    <div class="divider"></div>
+    <div class="ref-card">
+      <div class="ref-name">Parth Thakar</div>
+      <div class="ref-role">
+        Head of Department (ECE)<br>
+        Pandit Deendayal Energy University
+      </div>
+      <div class="ref-email">Email: <a href="mailto:s.sinha.pdeu@gmail.com">
+           s.sinha.pdeu@gmail.com
+        </a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-wrap">
+      <p class="section-label" style="text-align:center">08 — Let's Connect</p>
+      <h2 class="contact-tagline">Let's Work<br><em>Together</em></h2>
+      <div class="contact-details">
+        <div class="contact-item">
+          <span class="contact-label">Phone</span>
+          <a href="tel:9624782117">9624782117</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:s.sinha.pdeu@gmail.com">
+           s.sinha.pdeu@gmail.com
+        </a></div>
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          Safal Parisar 2, Ahmedabad
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/samridhi-sinha-84b4192b6/">LinkedIn - Samridhi Sinha</a>
+        </div>
+      </div>
+      <a href="RESUME samridhi.pdf" class="btn-green" onclick="alert('Attach your CV PDF file to enable this download.')">⬇ Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Samridhi Sinha</div>
+  <div class="footer-note">© 2025 — Digital Portfolio</div>
+</footer>
+
+</body>
+</html>
